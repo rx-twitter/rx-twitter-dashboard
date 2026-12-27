@@ -363,7 +363,8 @@ if (!guildId) {
       border-radius: 8px;
     }
 
-    .channel-item {
+    /* 行や札は JavaScript で後から作るため、:global() で囲まないとスタイルが当たらない */
+    .channels-list :global(.channel-item) {
       display: flex;
       align-items: center;
       gap: 0.75rem;
@@ -373,28 +374,28 @@ if (!guildId) {
       transition: background 0.2s;
     }
 
-    .channel-item:last-child {
+    .channels-list :global(.channel-item:last-child) {
       border-bottom: none;
     }
 
-    .channel-item:hover {
+    .channels-list :global(.channel-item:hover) {
       background: #f9f9f9;
     }
 
-    .channel-item input[type="checkbox"] {
+    .channels-list :global(.channel-item input[type="checkbox"]) {
       width: 18px;
       height: 18px;
       cursor: pointer;
     }
 
-    .channel-item label {
+    .channels-list :global(.channel-item label) {
       flex: 1;
       cursor: pointer;
       font-size: 1rem;
       color: #2c3e50;
     }
 
-    .channel-item.hidden {
+    .channels-list :global(.channel-item.hidden) {
       display: none;
     }
 
@@ -441,7 +442,7 @@ if (!guildId) {
       gap: 0.5rem;
     }
 
-    .manual-channel-badge {
+    .manual-channels-list :global(.manual-channel-badge) {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
@@ -452,7 +453,7 @@ if (!guildId) {
       font-size: 0.9rem;
     }
 
-    .manual-channel-badge button {
+    .manual-channels-list :global(.manual-channel-badge button) {
       background: none;
       border: none;
       color: white;
@@ -468,7 +469,8 @@ if (!guildId) {
       padding: 2rem 0;
     }
 
-    .primary-button {
+    .primary-button,
+    .error-state :global(.primary-button) {
       background: #5865f2;
       color: white;
       border: none;
@@ -480,7 +482,8 @@ if (!guildId) {
       transition: background 0.3s;
     }
 
-    .primary-button:hover:not(:disabled) {
+    .primary-button:hover:not(:disabled),
+    .error-state :global(.primary-button:hover) {
       background: #4752c4;
     }
 
@@ -521,7 +524,7 @@ if (!guildId) {
       font-weight: 600;
     }
 
-    .no-channels-message {
+    .channels-list :global(.no-channels-message) {
       text-align: center;
       padding: 2rem;
       color: #666;
@@ -741,6 +744,8 @@ if (!guildId) {
         channelsList.appendChild(item);
       });
 
+      // 保存や再取得で一覧を作り直しても、入力中の検索を保つ
+      applyChannelSearch();
       updateSelectedCount();
     }
 
@@ -962,18 +967,15 @@ if (!guildId) {
     // チャンネル検索
     const searchInput = document.getElementById("channel-search");
     if (searchInput) {
-      searchInput.addEventListener("input", (e) => {
-        const searchTerm = e.target.value.toLowerCase();
-        const items = document.querySelectorAll(".channel-item");
+      searchInput.addEventListener("input", applyChannelSearch);
+    }
 
-        items.forEach((item) => {
-          const channelName = item.dataset.channelName || "";
-          if (channelName.includes(searchTerm)) {
-            item.classList.remove("hidden");
-          } else {
-            item.classList.add("hidden");
-          }
-        });
+    function applyChannelSearch() {
+      const searchTerm = searchInput ? searchInput.value.toLowerCase() : "";
+
+      document.querySelectorAll(".channel-item").forEach((item) => {
+        const channelName = item.dataset.channelName || "";
+        item.classList.toggle("hidden", !channelName.includes(searchTerm));
       });
     }
 
