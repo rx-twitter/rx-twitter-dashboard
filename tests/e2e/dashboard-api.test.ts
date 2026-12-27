@@ -46,6 +46,29 @@ describe("E2E: Dashboard API", () => {
     await assertDashboardReachable();
   });
 
+  // ── ログインの中断 ──
+
+  describe("Discord の認可画面でキャンセルしたとき", () => {
+    it("トップページに戻り、キャンセルしたことを伝える", async () => {
+      const callback = await fetch(
+        `${DASHBOARD_URL}/api/auth/discord/callback?error=access_denied&state=e2e`,
+        { redirect: "manual" },
+      );
+      expect(callback.status).toBe(302);
+      expect(callback.headers.get("location")).toBe("/?login=cancelled");
+
+      const top = await fetch(`${DASHBOARD_URL}/?login=cancelled`);
+      expect(await top.text()).toContain("ログインをキャンセルしました。");
+    });
+
+    it("URL に書かれた知らない値は画面に出さない", async () => {
+      const top = await fetch(`${DASHBOARD_URL}/?login=reflected-value`);
+      const html = await top.text();
+      expect(html).not.toContain("reflected-value");
+      expect(html).not.toContain('role="status"');
+    });
+  });
+
   // ── 認証なしアクセス: 全エンドポイントが 401 を返すこと ──
 
   describe("未認証リクエストの拒否", () => {
