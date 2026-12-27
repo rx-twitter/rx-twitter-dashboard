@@ -4,6 +4,8 @@
 >
 > Bot 側のパス（`src/core/...`、`src/adapters/...` など）は rx-twitter/rx-twitter を指します。`GuildConfig` などの型と `IChannelConfigRepository` は、`src/core/models/` ではなく共通パッケージ `@rx-twitter/shared`（Bot リポジトリの `packages/shared/`）にあります。
 >
+> CSRF トークン（`X-CSRF-Token`、`csrfToken`、`app:csrf:{sessionId}`）は使っていません。代わりに `src/lib/origin-check.ts` で Origin を検証します（#111）。
+>
 > Dashboard のルートは `/dashboard/{guildId}` ではなく `/dashboard/guilds/{guildId}` です。`compose.yml.with-nginx` / `compose.yml.bind-mount` と `MetricsCollector`（監視、第 4 段階）は作られていません。
 
 ## 1. 概要

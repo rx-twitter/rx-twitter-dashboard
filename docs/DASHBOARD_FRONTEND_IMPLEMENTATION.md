@@ -2,6 +2,8 @@
 
 > **この文書について**: Bot リポジトリ（[rx-twitter/rx-twitter](https://github.com/rx-twitter/rx-twitter)）の `docs/` から移した、Dashboard 設計時の文書です。実装と食い違う箇所は実装を正とします。
 >
+> CSRF トークン（`X-CSRF-Token`、`csrfToken`、`app:csrf:{sessionId}`）は使っていません。代わりに `src/lib/origin-check.ts` で Origin を検証します（#111）。
+>
 > `ChannelSelector` / `SessionExpiryWarning` / `ErrorBanner` と `src/styles/components.css` は実装されていません。チャンネル設定画面は `src/pages/dashboard/guilds/[guildId].astro`、Preact Island は `AuditLogs` と `AnnouncementComposer` です。ルートは `/dashboard/guilds/{guildId}` です。
 
 > このドキュメントは [DASHBOARD_SPEC.md](DASHBOARD_SPEC.md) のセクション8（フロントエンド設計）から抽出した実装例を記載しています。

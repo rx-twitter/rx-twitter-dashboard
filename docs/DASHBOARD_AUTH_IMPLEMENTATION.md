@@ -2,7 +2,7 @@
 
 > **この文書について**: Bot リポジトリ（[rx-twitter/rx-twitter](https://github.com/rx-twitter/rx-twitter)）の `docs/` から移した、Dashboard 設計時の文書です。実装と食い違う箇所は実装を正とします。
 >
-> CSRF 検証は `src/lib/csrf.ts` と `src/lib/origin-check.ts` にあります（接続状況は #111 を参照）。
+> CSRF トークンは使っていません。クロスサイトのリクエストは `src/lib/origin-check.ts` の Origin 検証と `SameSite=Lax` の Cookie で防ぎます（#111）。この文書のトークンの発行・検証・送信と `app:csrf:{sessionId}` は、採用しなかった設計です。
 
 > このドキュメントは [DASHBOARD_SPEC.md](DASHBOARD_SPEC.md) のセクション7（認証・認可・セキュリティ）から抽出した実装例を記載しています。
 

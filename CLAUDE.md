@@ -70,6 +70,7 @@ Run a single test file: `npx vitest run tests/unit/lib/auth.test.ts`
 ### Patterns & Conventions
 
 - **API response envelope**: `{ success: boolean, data?: T, error?: { code, message } }` — use `src/lib/api-helpers.ts` builders
+- **CSRF**: no tokens. `src/lib/origin-check.ts` (called from the middleware) rejects cross-site requests whose content type an HTML form can send, or that have none; `application/json` needs a CORS preflight, which this app never grants. The session cookie is `SameSite=Lax`. State-changing endpoints must not use GET
 - **Logging**: `createLogger("ModuleName")` from `src/lib/logger.ts` (Winston)
 - **TypeScript**: strict mode; `App.Locals` types defined in `src/env.d.ts`
 - **Tests**: unit tests in `tests/unit/`, mock helpers in `tests/helpers.ts` for User/Session objects; Redis and DB are mocked
