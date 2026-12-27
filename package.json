@@ -33,7 +33,7 @@
     "drizzle-orm": "^0.45.2",
     "ioredis": "^6.0.0",
     "preact": "^11.0.0",
-    "typescript": "^5.7.2",
+    "typescript": "^7.0.0",
     "winston": "^3.19.0"
   },
   "devDependencies": {
