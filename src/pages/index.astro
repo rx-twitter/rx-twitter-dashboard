@@ -1,14 +1,23 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+import { getLoginNotice } from "@/lib/login-notice";
 
 const user = Astro.locals.user;
 
 if (user) {
   return Astro.redirect("/dashboard");
 }
+
+const loginNotice = getLoginNotice(Astro.url.searchParams.get("login"));
 ---
 
 <Layout title="ホーム">
+  {loginNotice && (
+    <p class="login-notice" role="status">
+      {loginNotice}
+    </p>
+  )}
+
   <div style="text-align: center; padding: 4rem 0">
     <h1 style="font-size: 3rem; margin-bottom: 1rem; color: #5865f2">TwitterRX Dashboard</h1>
     <p style="font-size: 1.25rem; color: #666; margin-bottom: 2rem">
@@ -42,3 +51,15 @@ if (user) {
     </ul>
   </div>
 </Layout>
+
+<style>
+  .login-notice {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    background: #fff8e1;
+    border: 1px solid #ffe082;
+    border-radius: 8px;
+    text-align: center;
+  }
+</style>
