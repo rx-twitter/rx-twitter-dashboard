@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.5.1](https://github.com/rx-twitter/rx-twitter-dashboard/compare/dashboard-v1.5.0...dashboard-v1.5.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* **ci:** deploy-gate が受け付ける形式で webhook を送る ([cac899a](https://github.com/rx-twitter/rx-twitter-dashboard/commit/cac899a61c5ac87ff13ba2181b52c89105cfc3fe))
+* **ci:** main にマージしても本番に反映されない問題を直す ([97397ed](https://github.com/rx-twitter/rx-twitter-dashboard/commit/97397edd8014099a8ce469d4f0096dcc7301f02a))
+* 本番へ自動反映されない問題の修正と、Node 26・依存パッケージの更新を反映する ([fc9fb1c](https://github.com/rx-twitter/rx-twitter-dashboard/commit/fc9fb1cba3dc8e12a7ae0cd6dea693a861989950))
+
 ## [1.5.0](https://github.com/rx-twitter/rx-twitter-dashboard/compare/dashboard-v1.4.3...dashboard-v1.5.0) (2026-07-30)
 
 
