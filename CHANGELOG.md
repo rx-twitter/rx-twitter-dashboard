@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.5.3](https://github.com/rx-twitter/rx-twitter-dashboard/compare/dashboard-v1.5.2...dashboard-v1.5.3) (2026-12-27)
+
+
+### Bug Fixes
+
+* **auth:** Discord の認可画面でキャンセルしたらトップページへ戻し、メッセージを出す ([e92fa9f](https://github.com/rx-twitter/rx-twitter-dashboard/commit/e92fa9fbcc78f6695992d64de643feb1eae4cd10))
+* **auth:** Discord の認可画面でキャンセルしたらトップページへ戻す ([4bb3df7](https://github.com/rx-twitter/rx-twitter-dashboard/commit/4bb3df7feae829646956f456482b61ffc31be379)), refs [#167](https://github.com/rx-twitter/rx-twitter-dashboard/issues/167)
+* サーバー一覧で記号を含むサーバー名を正しく表示する ([304bfdd](https://github.com/rx-twitter/rx-twitter-dashboard/commit/304bfdd4743270e9ffedd173d98167a9cb34d824))
+* サーバー一覧で記号を含むサーバー名を正しく表示する ([5677071](https://github.com/rx-twitter/rx-twitter-dashboard/commit/5677071a9ec20f51eb8d77dbba347f2b562197a1))
+* サーバー一覧の表示、チャンネル検索、ログインのキャンセル時の修正を反映する ([6695b52](https://github.com/rx-twitter/rx-twitter-dashboard/commit/6695b52b201a0206c14d7046361075cd25fcbc74))
+* 設定画面のチャンネル検索で一覧が絞り込まれるようにする ([bac0b05](https://github.com/rx-twitter/rx-twitter-dashboard/commit/bac0b05e91dd78b397f5ece99860c6922753505e))
+* 設定画面のチャンネル検索で一覧が絞り込まれるようにする ([d2e6dbe](https://github.com/rx-twitter/rx-twitter-dashboard/commit/d2e6dbefd525d419b2923e4f5a09506069227dba)), refs [#178](https://github.com/rx-twitter/rx-twitter-dashboard/issues/178)
+
 ## [1.5.2](https://github.com/rx-twitter/rx-twitter-dashboard/compare/dashboard-v1.5.1...dashboard-v1.5.2) (2026-12-27)
 
 
