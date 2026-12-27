@@ -310,6 +310,8 @@ if (!user) {
   </style>
 
   <script>
+    import { escapeHtml } from "@/lib/escape-html";
+
     interface Guild {
       id: string;
       name: string;
@@ -396,7 +398,7 @@ if (!user) {
       card.innerHTML = `
         <div class="guild-header">
           <div class="guild-icon">
-            ${iconUrl ? `<img src="${iconUrl}" alt="${guild.name}">` : firstLetter}
+            ${iconUrl ? `<img src="${escapeHtml(iconUrl)}" alt="${escapeHtml(guild.name)}">` : escapeHtml(firstLetter)}
           </div>
           <div class="guild-info">
             <div class="guild-name">${escapeHtml(guild.name)}</div>
@@ -424,12 +426,6 @@ if (!user) {
           ${showReload ? '<button class="retry-button" onclick="window.location.href=\'/auth/login\'">再ログイン</button>' : '<button class="retry-button" onclick="location.reload()">再試行</button>'}
         </div>
       `;
-    }
-
-    function escapeHtml(text: string): string {
-      const div = document.createElement("div");
-      div.textContent = text;
-      return div.innerHTML;
     }
 
     // ページ読み込み時に実行
