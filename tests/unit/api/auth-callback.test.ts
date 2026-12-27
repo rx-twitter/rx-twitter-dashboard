@@ -18,7 +18,6 @@ vi.mock("@/lib/auth", () => ({
   createSession: (...args: unknown[]) => mockCreateSession(...args),
   getSessionCookieAttributes: () => ({ path: "/", httpOnly: true }),
 }));
-vi.mock("@/lib/csrf", () => ({ generateCsrfToken: vi.fn() }));
 vi.mock("@/lib/crypto", () => ({ encryptToken: (token: string) => `encrypted:${token}` }));
 
 const mockFindUser = vi.fn();
@@ -59,6 +58,13 @@ describe("API: /api/auth/discord/callback", () => {
     expect(mockDiscord.validateAuthorizationCode).toHaveBeenCalledWith("code", "verifier");
     expect(mockRedis.del).toHaveBeenCalledWith("oauth:state:state");
     expect(cookies.set).toHaveBeenCalledWith("session", "session-id", expect.anything());
+  });
+
+  it("ログイン時に Redis へ保存するのはサーバー一覧だけ", async () => {
+    await callback({ code: "code", state: "state" });
+
+    const savedKeys = mockRedis.setex.mock.calls.map(([key]) => key);
+    expect(savedKeys).toEqual([expect.stringMatching(/^app:user:.+:guilds$/)]);
   });
 
   it("キャンセルされたらトップページへ戻し、state を消す", async () => {

@@ -3,7 +3,6 @@ import { eq } from "drizzle-orm";
 
 import { createSession, getSessionCookieAttributes } from "@/lib/auth";
 import { encryptToken } from "@/lib/crypto";
-import { generateCsrfToken } from "@/lib/csrf";
 import { db } from "@/lib/db";
 import { users } from "@/lib/db/schema";
 import { validateAuthorizationCode, getDiscordUser, getDiscordGuilds } from "@/lib/discord";
@@ -104,9 +103,6 @@ export const GET: APIRoute = async ({ url, cookies }) => {
       60 * 60, // 1時間
       JSON.stringify(guilds),
     );
-
-    // CSRFトークンを生成
-    await generateCsrfToken(session.id);
 
     // Cookieをセット
     const isSecure = process.env.NODE_ENV === "production";

@@ -2,6 +2,8 @@
 
 > **この文書について**: Bot リポジトリ（[rx-twitter/rx-twitter](https://github.com/rx-twitter/rx-twitter)）の `docs/` から移した、Dashboard 設計時の文書です。実装と食い違う箇所は実装を正とします。
 >
+> CSRF トークン（`X-CSRF-Token`、`csrfToken`、`app:csrf:{sessionId}`）は使っていません。代わりに `src/lib/origin-check.ts` で Origin を検証します（#111）。
+>
 > `src/middleware/api-headers.ts` は存在しません。API の共通ヘッダーは `src/middleware.ts` と `src/lib/api-helpers.ts` で付けています。
 
 > このドキュメントは [DASHBOARD_SPEC.md](DASHBOARD_SPEC.md) のセクション6（API 設計）から抽出した実装例を記載しています。

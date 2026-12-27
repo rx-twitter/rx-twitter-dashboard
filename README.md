@@ -168,7 +168,7 @@ docker run -p 4321:4321 \
 ## 機能
 
 - ✅ Discord OAuth2 認証（arctic）
-- ✅ CSRF 保護（Redis + timing-safe 検証）
+- ✅ CSRF 保護（Origin の検証 + SameSite=Lax の Cookie）
 - ✅ レート制限（Lua スクリプトで原子化）
 - ✅ トークン暗号化（AES-256-GCM + scrypt 鍵派生）
 - ✅ セッション管理（Redis、7 日間 TTL）
