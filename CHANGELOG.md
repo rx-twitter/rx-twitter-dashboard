@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.5.2](https://github.com/rx-twitter/rx-twitter-dashboard/compare/dashboard-v1.5.1...dashboard-v1.5.2) (2026-12-27)
+
+
+### Bug Fixes
+
+* better-sqlite3 13・ioredis 6・preact 11 などの依存パッケージの更新を反映する ([0d27914](https://github.com/rx-twitter/rx-twitter-dashboard/commit/0d2791497327922ee041a9e7be5a04a073bd7e4a))
+* **deps:** update dependency better-sqlite3 to v13 ([c0edf17](https://github.com/rx-twitter/rx-twitter-dashboard/commit/c0edf178d0fa7d12fe3d57d47f2eb601d68ba613))
+* **deps:** update dependency ioredis to v6 ([31aa2ac](https://github.com/rx-twitter/rx-twitter-dashboard/commit/31aa2accdf91c218ef5c54d57f264db233702286))
+* **deps:** update dependency preact to v11 ([a3698c1](https://github.com/rx-twitter/rx-twitter-dashboard/commit/a3698c17db4b1d60c4222e99a2fc4b11df30385d))
+* **deps:** update dependency preact to v11 ([823447e](https://github.com/rx-twitter/rx-twitter-dashboard/commit/823447e8e4fe8ddd1f0bb706c7fa07aa1dd28c7f))
+
 ## [1.5.1](https://github.com/rx-twitter/rx-twitter-dashboard/compare/dashboard-v1.5.0...dashboard-v1.5.1) (2026-12-27)
 
 
