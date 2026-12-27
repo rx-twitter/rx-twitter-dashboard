@@ -1,30 +1,31 @@
 ---
-import { AnnouncementComposer } from '../../../components/AnnouncementComposer';
-import Layout from '../../../layouts/Layout.astro';
+import { AnnouncementComposer } from "../../../components/AnnouncementComposer";
+import Layout from "../../../layouts/Layout.astro";
 
 // オーナー判定は src/middleware.ts で行う（非オーナーはここに到達しない）
 const user = Astro.locals.user;
 
 if (!user) {
-  return Astro.redirect('/');
+  return Astro.redirect("/");
 }
 ---
 
 <Layout title="お知らせの作成">
   <div class="announcements-container">
     <div class="header">
-      <a href="/dashboard" class="back-link">← サーバー一覧に戻る</a>
+      <a href="/dashboard" class="back-link">
+        ← サーバー一覧に戻る
+      </a>
       <h1 class="page-title">お知らせの作成</h1>
-      <p class="page-description">
-        Bot が参加している全サーバーへお知らせを配信します。
-      </p>
+      <p class="page-description">Bot が参加している全サーバーへお知らせを配信します。</p>
     </div>
 
     <div class="info-box">
       <h3>配信について</h3>
       <p>
         送信したお知らせは、各サーバーの設定に従ってサーバーオーナーへの DM または
-        指定チャンネルへ届きます。配信先が未設定のサーバーはオーナーへの DM になります。<br>
+        指定チャンネルへ届きます。配信先が未設定のサーバーはオーナーへの DM になります。
+        <br />
         Bot が停止している間に送信した場合も、再起動後に配信されます。
       </p>
     </div>

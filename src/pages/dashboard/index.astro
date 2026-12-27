@@ -1,5 +1,5 @@
 ---
-import Layout from '../../layouts/Layout.astro';
+import Layout from "../../layouts/Layout.astro";
 
 const user = Astro.locals.user;
 
@@ -11,10 +11,8 @@ if (!user) {
 <Layout title="ダッシュボード - サーバー一覧">
   <div class="dashboard-container">
     <h1 class="page-title">サーバー一覧</h1>
-    <p class="page-description">
-      管理権限を持つサーバーの設定を変更できます。
-    </p>
-    
+    <p class="page-description">管理権限を持つサーバーの設定を変更できます。</p>
+
     <div id="guilds-list-container">
       <div class="loading">
         <div class="spinner"></div>
@@ -68,8 +66,12 @@ if (!user) {
     }
 
     @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
     }
 
     .guilds-grid {
@@ -112,7 +114,7 @@ if (!user) {
     }
 
     .guild-card::before {
-      content: '';
+      content: "";
       position: absolute;
       top: 0;
       left: 0;
@@ -230,8 +232,13 @@ if (!user) {
     }
 
     @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.6; }
+      0%,
+      100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.6;
+      }
     }
 
     .status-dot.joined {
@@ -311,25 +318,30 @@ if (!user) {
     }
 
     async function loadGuilds() {
-      const container = document.getElementById('guilds-list-container');
+      const container = document.getElementById("guilds-list-container");
       if (!container) return;
 
       try {
-        const response = await fetch('/api/guilds');
-        
+        const response = await fetch("/api/guilds");
+
         if (!response.ok) {
           if (response.status === 401) {
             // セッション期限切れ - リダイレクト
-            window.location.href = '/auth/session-expired?message=' + encodeURIComponent('セッションの有効期限が切れました。再度ログインしてください。');
+            window.location.href =
+              "/auth/session-expired?message=" +
+              encodeURIComponent("セッションの有効期限が切れました。再度ログインしてください。");
             return;
           }
           if (response.status === 429) {
             const error = await response.json();
-            const retryAfter = response.headers.get('Retry-After');
-            showError('レート制限に達しました', `リクエストが多すぎます。${retryAfter ? `${retryAfter}秒後に` : 'しばらくしてから'}再度お試しください。`);
+            const retryAfter = response.headers.get("Retry-After");
+            showError(
+              "レート制限に達しました",
+              `リクエストが多すぎます。${retryAfter ? `${retryAfter}秒後に` : "しばらくしてから"}再度お試しください。`,
+            );
             return;
           }
-          throw new Error('Failed to fetch guilds');
+          throw new Error("Failed to fetch guilds");
         }
 
         const data = await response.json();
@@ -345,37 +357,37 @@ if (!user) {
           return;
         }
 
-        const guildsGrid = document.createElement('div');
-        guildsGrid.className = 'guilds-grid';
+        const guildsGrid = document.createElement("div");
+        guildsGrid.className = "guilds-grid";
 
-        guilds.forEach(guild => {
+        guilds.forEach((guild) => {
           const card = createGuildCard(guild);
           guildsGrid.appendChild(card);
         });
 
-        container.innerHTML = '';
+        container.innerHTML = "";
         container.appendChild(guildsGrid);
       } catch (err) {
         // Client-side error logging for browser debugging
-        console.error('Failed to load guilds:', err);
-        showError('サーバー一覧の取得に失敗しました', 'もう一度お試しください。');
+        console.error("Failed to load guilds:", err);
+        showError("サーバー一覧の取得に失敗しました", "もう一度お試しください。");
       }
     }
 
     function createGuildCard(guild: Guild): HTMLElement {
-      const card = document.createElement('a');
-      card.className = `guild-card ${!guild.botJoined ? 'not-joined' : ''}`;
-      
+      const card = document.createElement("a");
+      card.className = `guild-card ${!guild.botJoined ? "not-joined" : ""}`;
+
       if (guild.botJoined) {
         card.href = `/dashboard/guilds/${guild.id}`;
       } else {
         card.onclick = (e) => {
           e.preventDefault();
-          alert('Bot がこのサーバーに参加していません。先に Bot を招待してください。');
+          alert("Bot がこのサーバーに参加していません。先に Bot を招待してください。");
         };
       }
 
-      const iconUrl = guild.icon 
+      const iconUrl = guild.icon
         ? `https://cdn.discordapp.com/icons/${guild.id}/${guild.icon}.png`
         : null;
 
@@ -389,9 +401,9 @@ if (!user) {
           <div class="guild-info">
             <div class="guild-name">${escapeHtml(guild.name)}</div>
             <div class="guild-status">
-              <span class="status-badge ${guild.botJoined ? 'joined' : 'not-joined'}">
-                <span class="status-dot ${guild.botJoined ? 'joined' : 'not-joined'}"></span>
-                ${guild.botJoined ? 'Bot 参加済み' : 'Bot 未参加'}
+              <span class="status-badge ${guild.botJoined ? "joined" : "not-joined"}">
+                <span class="status-dot ${guild.botJoined ? "joined" : "not-joined"}"></span>
+                ${guild.botJoined ? "Bot 参加済み" : "Bot 未参加"}
               </span>
             </div>
           </div>
@@ -402,7 +414,7 @@ if (!user) {
     }
 
     function showError(title: string, message: string, showReload: boolean = false) {
-      const container = document.getElementById('guilds-list-container');
+      const container = document.getElementById("guilds-list-container");
       if (!container) return;
 
       container.innerHTML = `
@@ -415,7 +427,7 @@ if (!user) {
     }
 
     function escapeHtml(text: string): string {
-      const div = document.createElement('div');
+      const div = document.createElement("div");
       div.textContent = text;
       return div.innerHTML;
     }
