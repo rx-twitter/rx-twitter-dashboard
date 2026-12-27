@@ -1,17 +1,17 @@
 ---
-import Layout from '../../../layouts/Layout.astro';
-import { AuditLogs } from '../../../components/AuditLogs';
+import { AuditLogs } from "../../../components/AuditLogs";
+import Layout from "../../../layouts/Layout.astro";
 
 const user = Astro.locals.user;
 
 if (!user) {
-  return Astro.redirect('/');
+  return Astro.redirect("/");
 }
 
 const { guildId } = Astro.params;
 
 if (!guildId) {
-  return Astro.redirect('/dashboard');
+  return Astro.redirect("/dashboard");
 }
 ---
 
@@ -22,21 +22,24 @@ if (!guildId) {
       <p>設定を読み込み中...</p>
     </div>
 
-    <div id="error-state" class="error-state" style="display: none;"></div>
+    <div id="error-state" class="error-state" style="display: none"></div>
 
-    <div id="config-content" style="display: none;">
+    <div id="config-content" style="display: none">
       <div class="header">
-        <a href="/dashboard" class="back-link">← サーバー一覧に戻る</a>
-        <h1 class="page-title" id="guild-name">チャンネル設定</h1>
-        <p class="page-description">
-          Bot が応答するチャンネルを設定できます。
-        </p>
+        <a href="/dashboard" class="back-link">
+          ← サーバー一覧に戻る
+        </a>
+        <h1 class="page-title" id="guild-name">
+          チャンネル設定
+        </h1>
+        <p class="page-description">Bot が応答するチャンネルを設定できます。</p>
       </div>
 
       <div class="info-box">
         <h3>📌 設定の反映について</h3>
         <p>
-          設定は保存後、<strong>通常は数秒</strong>で反映されますが、最大5分かかる場合があります。<br>
+          設定は保存後、<strong>通常は数秒</strong>で反映されますが、最大5分かかる場合があります。
+          <br />
           Bot が起動している限り、設定は必ず反映されますのでご安心ください。
         </p>
       </div>
@@ -50,23 +53,21 @@ if (!guildId) {
           <span class="toggle-slider"></span>
           <span class="toggle-label">すべてのテキストチャンネルで Bot を有効にする</span>
         </label>
-        <p class="section-note">
-          オフにすると、下記で選択したチャンネルのみ Bot が応答します。
-        </p>
+        <p class="section-note">オフにすると、下記で選択したチャンネルのみ Bot が応答します。</p>
       </div>
 
-      <div id="whitelist-section" class="config-section" style="display: none;">
+      <div id="whitelist-section" class="config-section" style="display: none">
         <div class="section-header">
           <h2>許可するチャンネル</h2>
           <button id="refresh-channels-btn" class="secondary-button">
             🔄 チャンネル一覧を更新
           </button>
         </div>
-        
+
         <div class="search-box">
-          <input 
-            type="text" 
-            id="channel-search" 
+          <input
+            type="text"
+            id="channel-search"
             placeholder="チャンネル名で検索..."
             class="search-input"
           />
@@ -84,13 +85,15 @@ if (!guildId) {
             リストに表示されないチャンネルがある場合は、IDを直接入力できます。
           </p>
           <div class="manual-input-group">
-            <input 
-              type="text" 
-              id="manual-channel-id" 
+            <input
+              type="text"
+              id="manual-channel-id"
               placeholder="チャンネルID（数字のみ）"
               class="manual-input"
             />
-            <button id="add-manual-channel-btn" class="secondary-button">追加</button>
+            <button id="add-manual-channel-btn" class="secondary-button">
+              追加
+            </button>
           </div>
           <div id="manual-channels-list" class="manual-channels-list"></div>
         </div>
@@ -156,7 +159,7 @@ if (!guildId) {
         </button>
         <p class="save-note">
           選択: <span id="selected-count">0</span> チャンネル
-          <span id="whitelist-limit-warning" class="limit-warning" style="display: none;">
+          <span id="whitelist-limit-warning" class="limit-warning" style="display: none">
             （上限 500 件）
           </span>
         </p>
@@ -194,8 +197,12 @@ if (!guildId) {
     }
 
     @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
     }
 
     .error-state {
@@ -295,7 +302,7 @@ if (!guildId) {
     }
 
     .toggle-slider::before {
-      content: '';
+      content: "";
       position: absolute;
       width: 20px;
       height: 20px;
@@ -601,24 +608,32 @@ if (!guildId) {
     async function loadConfig() {
       try {
         const response = await fetch(`/api/guilds/${guildId}/config`);
-        
+
         if (!response.ok) {
           if (response.status === 404) {
-            showError('Bot がこのサーバーに参加していません', 'Bot を招待してから再度お試しください。');
+            showError(
+              "Bot がこのサーバーに参加していません",
+              "Bot を招待してから再度お試しください。",
+            );
             return;
           }
           if (response.status === 401) {
             // セッション期限切れ - リダイレクト
-            window.location.href = '/auth/session-expired?message=' + encodeURIComponent('セッションの有効期限が切れました。再度ログインしてください。');
+            window.location.href =
+              "/auth/session-expired?message=" +
+              encodeURIComponent("セッションの有効期限が切れました。再度ログインしてください。");
             return;
           }
           if (response.status === 429) {
             const error = await response.json();
-            const retryAfter = response.headers.get('Retry-After');
-            showError('レート制限', `リクエストが多すぎます。${retryAfter ? `${retryAfter}秒後に` : 'しばらくしてから'}再度お試しください。`);
+            const retryAfter = response.headers.get("Retry-After");
+            showError(
+              "レート制限",
+              `リクエストが多すぎます。${retryAfter ? `${retryAfter}秒後に` : "しばらくしてから"}再度お試しください。`,
+            );
             return;
           }
-          throw new Error('Failed to load config');
+          throw new Error("Failed to load config");
         }
 
         const data = await response.json();
@@ -628,10 +643,11 @@ if (!guildId) {
         manuallyAddedChannels = new Set();
 
         // maxUrlsPerMessage を入力欄にセット
-        const maxUrlsInput = document.getElementById('max-urls-per-message');
+        const maxUrlsInput = document.getElementById("max-urls-per-message");
         if (maxUrlsInput) {
-          maxUrlsInput.value = currentConfig.maxUrlsPerMessage != null ? String(currentConfig.maxUrlsPerMessage) : '';
-          maxUrlsInput.addEventListener('change', checkForChanges);
+          maxUrlsInput.value =
+            currentConfig.maxUrlsPerMessage != null ? String(currentConfig.maxUrlsPerMessage) : "";
+          maxUrlsInput.addEventListener("change", checkForChanges);
         }
 
         applyAnnounceTarget(currentConfig.announceTarget || null);
@@ -639,39 +655,40 @@ if (!guildId) {
         updateUI();
         await loadChannels();
         checkForChanges();
-        
       } catch (err) {
         // Client-side error logging for browser debugging
-        console.error('Failed to load config:', err);
-        showError('設定の読み込みに失敗しました', 'ページを再読み込みしてください。');
+        console.error("Failed to load config:", err);
+        showError("設定の読み込みに失敗しました", "ページを再読み込みしてください。");
       }
     }
 
     async function loadChannels() {
-      const channelsLoading = document.getElementById('channels-loading');
-      const channelsList = document.getElementById('channels-list');
-      
+      const channelsLoading = document.getElementById("channels-loading");
+      const channelsList = document.getElementById("channels-list");
+
       if (!channelsLoading || !channelsList) return;
 
-      channelsLoading.style.display = 'block';
-      channelsList.innerHTML = '';
+      channelsLoading.style.display = "block";
+      channelsList.innerHTML = "";
 
       try {
         const response = await fetch(`/api/guilds/${guildId}/channels`);
-        
+
         if (!response.ok) {
           if (response.status === 429) {
-            const retryAfter = response.headers.get('Retry-After');
-            throw new Error(`レート制限に達しました。${retryAfter ? `${retryAfter}秒後に` : 'しばらくしてから'}再度お試しください。`);
+            const retryAfter = response.headers.get("Retry-After");
+            throw new Error(
+              `レート制限に達しました。${retryAfter ? `${retryAfter}秒後に` : "しばらくしてから"}再度お試しください。`,
+            );
           }
-          throw new Error('Failed to load channels');
+          throw new Error("Failed to load channels");
         }
 
         const data = await response.json();
         availableChannels = data.data?.channels || data.channels || [];
         renderAnnounceChannelOptions();
 
-        channelsLoading.style.display = 'none';
+        channelsLoading.style.display = "none";
 
         if (availableChannels.length === 0) {
           channelsList.innerHTML = `
@@ -686,36 +703,36 @@ if (!guildId) {
         renderChannelsList();
       } catch (err) {
         // Client-side error logging for browser debugging
-        console.error('Failed to load channels:', err);
-        channelsLoading.style.display = 'none';
+        console.error("Failed to load channels:", err);
+        channelsLoading.style.display = "none";
         channelsList.innerHTML = `
           <div class="no-channels-message">
-            <p>${err instanceof Error ? escapeHtml(err.message) : 'チャンネル一覧の取得に失敗しました。'}</p>
+            <p>${err instanceof Error ? escapeHtml(err.message) : "チャンネル一覧の取得に失敗しました。"}</p>
           </div>
         `;
       }
     }
 
     function renderChannelsList() {
-      const channelsList = document.getElementById('channels-list');
+      const channelsList = document.getElementById("channels-list");
       if (!channelsList || !currentConfig) return;
 
-      channelsList.innerHTML = '';
+      channelsList.innerHTML = "";
 
-      availableChannels.forEach(channel => {
-        const item = document.createElement('div');
-        item.className = 'channel-item';
+      availableChannels.forEach((channel) => {
+        const item = document.createElement("div");
+        item.className = "channel-item";
         item.dataset.channelId = channel.id;
         item.dataset.channelName = channel.name.toLowerCase();
 
-        const checkbox = document.createElement('input');
-        checkbox.type = 'checkbox';
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
         checkbox.id = `channel-${channel.id}`;
         checkbox.value = channel.id;
         checkbox.checked = currentConfig.whitelistedChannelIds.includes(channel.id);
-        checkbox.addEventListener('change', updateSelectedCount);
+        checkbox.addEventListener("change", updateSelectedCount);
 
-        const label = document.createElement('label');
+        const label = document.createElement("label");
         label.htmlFor = `channel-${channel.id}`;
         label.textContent = `# ${channel.name}`;
 
@@ -729,46 +746,46 @@ if (!guildId) {
 
     // --- お知らせ配信先 ---
 
-    let selectedAnnounceChannelId = '';
+    let selectedAnnounceChannelId = "";
 
     function announceTargetKey(target) {
-      if (!target) return 'unset';
-      return `${target.mode}:${target.channelId || ''}`;
+      if (!target) return "unset";
+      return `${target.mode}:${target.channelId || ""}`;
     }
 
     function getSelectedAnnounceMode() {
       const checked = document.querySelector('input[name="announce-target-mode"]:checked');
-      return checked ? checked.value : 'unset';
+      return checked ? checked.value : "unset";
     }
 
     function getAnnounceTargetFromUI() {
       const mode = getSelectedAnnounceMode();
-      if (mode === 'unset') return null;
+      if (mode === "unset") return null;
 
-      const select = document.getElementById('announce-target-channel');
-      const channelId = select ? select.value : '';
+      const select = document.getElementById("announce-target-channel");
+      const channelId = select ? select.value : "";
 
-      if (mode === 'channel') {
-        return channelId ? { mode: 'channel', channelId } : { mode: 'channel' };
+      if (mode === "channel") {
+        return channelId ? { mode: "channel", channelId } : { mode: "channel" };
       }
-      return channelId ? { mode: 'dm', channelId } : { mode: 'dm' };
+      return channelId ? { mode: "dm", channelId } : { mode: "dm" };
     }
 
     function renderAnnounceChannelOptions() {
-      const select = document.getElementById('announce-target-channel');
+      const select = document.getElementById("announce-target-channel");
       if (!select) return;
 
-      select.innerHTML = '';
+      select.innerHTML = "";
 
-      const emptyOption = document.createElement('option');
-      emptyOption.value = '';
-      emptyOption.textContent = '選択しない';
+      const emptyOption = document.createElement("option");
+      emptyOption.value = "";
+      emptyOption.textContent = "選択しない";
       select.appendChild(emptyOption);
 
       const ids = new Set();
-      availableChannels.forEach(channel => {
+      availableChannels.forEach((channel) => {
         ids.add(channel.id);
-        const option = document.createElement('option');
+        const option = document.createElement("option");
         option.value = channel.id;
         option.textContent = `# ${channel.name}`;
         select.appendChild(option);
@@ -776,7 +793,7 @@ if (!guildId) {
 
       // 一覧に無いチャンネル（権限や取得失敗で見えないもの）が保存済みの場合も選択を保持する
       if (selectedAnnounceChannelId && !ids.has(selectedAnnounceChannelId)) {
-        const option = document.createElement('option');
+        const option = document.createElement("option");
         option.value = selectedAnnounceChannelId;
         option.textContent = `ID: ${selectedAnnounceChannelId}`;
         select.appendChild(option);
@@ -787,28 +804,28 @@ if (!guildId) {
 
     function updateAnnounceTargetUI() {
       const mode = getSelectedAnnounceMode();
-      const group = document.querySelector('.announce-channel-group');
-      const labelText = document.getElementById('announce-channel-label-text');
-      const note = document.getElementById('announce-channel-note');
+      const group = document.querySelector(".announce-channel-group");
+      const labelText = document.getElementById("announce-channel-label-text");
+      const note = document.getElementById("announce-channel-note");
 
       if (group) {
-        group.style.display = mode === 'unset' ? 'none' : 'flex';
+        group.style.display = mode === "unset" ? "none" : "flex";
       }
 
-      if (mode === 'channel') {
-        if (labelText) labelText.textContent = '投稿先チャンネル（必須）';
-        if (note) note.textContent = '選んだチャンネルにお知らせが投稿されます。';
+      if (mode === "channel") {
+        if (labelText) labelText.textContent = "投稿先チャンネル（必須）";
+        if (note) note.textContent = "選んだチャンネルにお知らせが投稿されます。";
       } else {
-        if (labelText) labelText.textContent = 'フォールバック用チャンネル（任意）';
-        if (note) note.textContent = 'DM が拒否されている場合の代替の投稿先として使われます。';
+        if (labelText) labelText.textContent = "フォールバック用チャンネル（任意）";
+        if (note) note.textContent = "DM が拒否されている場合の代替の投稿先として使われます。";
       }
     }
 
     function applyAnnounceTarget(target) {
       initialAnnounceTargetKey = announceTargetKey(target);
-      selectedAnnounceChannelId = target?.channelId || '';
+      selectedAnnounceChannelId = target?.channelId || "";
 
-      const mode = target ? target.mode : 'unset';
+      const mode = target ? target.mode : "unset";
       const radio = document.querySelector(`input[name="announce-target-mode"][value="${mode}"]`);
       if (radio) radio.checked = true;
 
@@ -816,16 +833,16 @@ if (!guildId) {
       updateAnnounceTargetUI();
     }
 
-    document.querySelectorAll('input[name="announce-target-mode"]').forEach(radio => {
-      radio.addEventListener('change', () => {
+    document.querySelectorAll('input[name="announce-target-mode"]').forEach((radio) => {
+      radio.addEventListener("change", () => {
         updateAnnounceTargetUI();
         checkForChanges();
       });
     });
 
-    const announceChannelSelect = document.getElementById('announce-target-channel');
+    const announceChannelSelect = document.getElementById("announce-target-channel");
     if (announceChannelSelect) {
-      announceChannelSelect.addEventListener('change', () => {
+      announceChannelSelect.addEventListener("change", () => {
         selectedAnnounceChannelId = announceChannelSelect.value;
         checkForChanges();
       });
@@ -834,42 +851,42 @@ if (!guildId) {
     function updateUI() {
       if (!currentConfig) return;
 
-      const allowAllCheckbox = document.getElementById('allow-all-channels');
-      const whitelistSection = document.getElementById('whitelist-section');
-      const loadingState = document.getElementById('loading-state');
-      const configContent = document.getElementById('config-content');
+      const allowAllCheckbox = document.getElementById("allow-all-channels");
+      const whitelistSection = document.getElementById("whitelist-section");
+      const loadingState = document.getElementById("loading-state");
+      const configContent = document.getElementById("config-content");
 
       if (allowAllCheckbox) {
         allowAllCheckbox.checked = currentConfig.allowAllChannels;
-        allowAllCheckbox.addEventListener('change', () => {
+        allowAllCheckbox.addEventListener("change", () => {
           if (whitelistSection) {
-            whitelistSection.style.display = allowAllCheckbox.checked ? 'none' : 'block';
+            whitelistSection.style.display = allowAllCheckbox.checked ? "none" : "block";
           }
           checkForChanges();
         });
 
         if (whitelistSection) {
-          whitelistSection.style.display = currentConfig.allowAllChannels ? 'none' : 'block';
+          whitelistSection.style.display = currentConfig.allowAllChannels ? "none" : "block";
         }
       }
 
-      if (loadingState) loadingState.style.display = 'none';
-      if (configContent) configContent.style.display = 'block';
+      if (loadingState) loadingState.style.display = "none";
+      if (configContent) configContent.style.display = "block";
     }
 
     function updateSelectedCount() {
       const checkboxes = document.querySelectorAll('.channel-item input[type="checkbox"]:checked');
       const count = checkboxes.length + manuallyAddedChannels.size;
-      
-      const selectedCount = document.getElementById('selected-count');
-      const limitWarning = document.getElementById('whitelist-limit-warning');
-      
+
+      const selectedCount = document.getElementById("selected-count");
+      const limitWarning = document.getElementById("whitelist-limit-warning");
+
       if (selectedCount) {
         selectedCount.textContent = count.toString();
       }
-      
+
       if (limitWarning) {
-        limitWarning.style.display = count > 500 ? 'inline' : 'none';
+        limitWarning.style.display = count > 500 ? "inline" : "none";
       }
 
       checkForChanges();
@@ -886,10 +903,10 @@ if (!guildId) {
     }
 
     function checkForChanges() {
-      const saveBtn = document.getElementById('save-btn');
+      const saveBtn = document.getElementById("save-btn");
       if (!saveBtn || initialAllowAll === null) return;
 
-      const allowAllCheckbox = document.getElementById('allow-all-channels');
+      const allowAllCheckbox = document.getElementById("allow-all-channels");
       if (!allowAllCheckbox) return;
 
       const currentAllowAll = allowAllCheckbox.checked;
@@ -898,13 +915,15 @@ if (!guildId) {
       if (!hasChanges && !currentAllowAll) {
         const currentIds = getCurrentWhitelistedIds();
         const sortedInitial = [...initialWhitelistedIds].sort();
-        hasChanges = currentIds.length !== sortedInitial.length ||
+        hasChanges =
+          currentIds.length !== sortedInitial.length ||
           currentIds.some((id, i) => id !== sortedInitial[i]);
       }
 
       if (!hasChanges) {
-        const maxUrlsInput = document.getElementById('max-urls-per-message');
-        const inputVal = maxUrlsInput && maxUrlsInput.value !== '' ? parseInt(maxUrlsInput.value, 10) : null;
+        const maxUrlsInput = document.getElementById("max-urls-per-message");
+        const inputVal =
+          maxUrlsInput && maxUrlsInput.value !== "" ? parseInt(maxUrlsInput.value, 10) : null;
         const configVal = currentConfig ? (currentConfig.maxUrlsPerMessage ?? null) : null;
         hasChanges = inputVal !== configVal;
       }
@@ -917,82 +936,82 @@ if (!guildId) {
     }
 
     function showError(title, message) {
-      const errorState = document.getElementById('error-state');
-      const loadingState = document.getElementById('loading-state');
-      const configContent = document.getElementById('config-content');
+      const errorState = document.getElementById("error-state");
+      const loadingState = document.getElementById("loading-state");
+      const configContent = document.getElementById("config-content");
 
-      if (loadingState) loadingState.style.display = 'none';
-      if (configContent) configContent.style.display = 'none';
-      
+      if (loadingState) loadingState.style.display = "none";
+      if (configContent) configContent.style.display = "none";
+
       if (errorState) {
         errorState.innerHTML = `
           <h3>${escapeHtml(title)}</h3>
           <p>${escapeHtml(message)}</p>
           <button class="primary-button" onclick="location.reload()">再試行</button>
         `;
-        errorState.style.display = 'block';
+        errorState.style.display = "block";
       }
     }
 
     function escapeHtml(text) {
-      const div = document.createElement('div');
+      const div = document.createElement("div");
       div.textContent = text;
       return div.innerHTML;
     }
 
     // チャンネル検索
-    const searchInput = document.getElementById('channel-search');
+    const searchInput = document.getElementById("channel-search");
     if (searchInput) {
-      searchInput.addEventListener('input', (e) => {
+      searchInput.addEventListener("input", (e) => {
         const searchTerm = e.target.value.toLowerCase();
-        const items = document.querySelectorAll('.channel-item');
-        
-        items.forEach(item => {
-          const channelName = item.dataset.channelName || '';
+        const items = document.querySelectorAll(".channel-item");
+
+        items.forEach((item) => {
+          const channelName = item.dataset.channelName || "";
           if (channelName.includes(searchTerm)) {
-            item.classList.remove('hidden');
+            item.classList.remove("hidden");
           } else {
-            item.classList.add('hidden');
+            item.classList.add("hidden");
           }
         });
       });
     }
 
     // 手動でチャンネル追加
-    const addManualBtn = document.getElementById('add-manual-channel-btn');
+    const addManualBtn = document.getElementById("add-manual-channel-btn");
     if (addManualBtn) {
-      addManualBtn.addEventListener('click', () => {
-        const input = document.getElementById('manual-channel-id');
+      addManualBtn.addEventListener("click", () => {
+        const input = document.getElementById("manual-channel-id");
         if (!input) return;
 
         const channelId = input.value.trim();
-        
+
         if (!/^\d+$/.test(channelId)) {
-          alert('チャンネルIDは数字のみで入力してください。');
+          alert("チャンネルIDは数字のみで入力してください。");
           return;
         }
 
         if (manuallyAddedChannels.has(channelId)) {
-          alert('このチャンネルIDは既に追加されています。');
+          alert("このチャンネルIDは既に追加されています。");
           return;
         }
 
         manuallyAddedChannels.add(channelId);
-        input.value = '';
+        input.value = "";
         renderManualChannels();
         updateSelectedCount();
       });
     }
 
     function renderManualChannels() {
-      const container = document.getElementById('manual-channels-list');
+      const container = document.getElementById("manual-channels-list");
       if (!container) return;
 
-      container.innerHTML = '';
+      container.innerHTML = "";
 
-      manuallyAddedChannels.forEach(channelId => {
-        const badge = document.createElement('div');
-        badge.className = 'manual-channel-badge';
+      manuallyAddedChannels.forEach((channelId) => {
+        const badge = document.createElement("div");
+        badge.className = "manual-channel-badge";
         badge.innerHTML = `
           ${escapeHtml(channelId)}
           <button onclick="removeManualChannel('${channelId}')">×</button>
@@ -1008,49 +1027,50 @@ if (!guildId) {
     };
 
     // チャンネル再取得
-    const refreshBtn = document.getElementById('refresh-channels-btn');
+    const refreshBtn = document.getElementById("refresh-channels-btn");
     if (refreshBtn) {
-      refreshBtn.addEventListener('click', async () => {
-        refreshBtn.setAttribute('disabled', 'true');
-        refreshBtn.textContent = '更新中...';
+      refreshBtn.addEventListener("click", async () => {
+        refreshBtn.setAttribute("disabled", "true");
+        refreshBtn.textContent = "更新中...";
 
         try {
           const response = await fetch(`/api/guilds/${guildId}/channels`, {
-            method: 'POST',
+            method: "POST",
           });
 
           if (!response.ok) {
             if (response.status === 429) {
               const error = await response.json();
-              const retryAfter = response.headers.get('Retry-After');
-              alert(`レート制限: ${error.error?.message || 'リクエストが多すぎます'}${retryAfter ? `\n${retryAfter}秒後に再度お試しください。` : ''}`);
+              const retryAfter = response.headers.get("Retry-After");
+              alert(
+                `レート制限: ${error.error?.message || "リクエストが多すぎます"}${retryAfter ? `\n${retryAfter}秒後に再度お試しください。` : ""}`,
+              );
               return;
             }
-            throw new Error('Failed to request refresh');
+            throw new Error("Failed to request refresh");
           }
 
           // 3秒待ってから再読み込み
-          await new Promise(resolve => setTimeout(resolve, 3000));
+          await new Promise((resolve) => setTimeout(resolve, 3000));
           await loadChannels();
-          
         } catch (err) {
           // Client-side error logging for browser debugging
-          console.error('Failed to refresh channels:', err);
-          alert('チャンネル一覧の更新に失敗しました。');
+          console.error("Failed to refresh channels:", err);
+          alert("チャンネル一覧の更新に失敗しました。");
         } finally {
-          refreshBtn.removeAttribute('disabled');
-          refreshBtn.textContent = '🔄 チャンネル一覧を更新';
+          refreshBtn.removeAttribute("disabled");
+          refreshBtn.textContent = "🔄 チャンネル一覧を更新";
         }
       });
     }
 
     // 設定保存
-    const saveBtn = document.getElementById('save-btn');
+    const saveBtn = document.getElementById("save-btn");
     if (saveBtn) {
-      saveBtn.addEventListener('click', async () => {
+      saveBtn.addEventListener("click", async () => {
         if (!currentConfig) return;
 
-        const allowAllCheckbox = document.getElementById('allow-all-channels');
+        const allowAllCheckbox = document.getElementById("allow-all-channels");
         if (!allowAllCheckbox) return;
 
         const allowAllChannels = allowAllCheckbox.checked;
@@ -1060,7 +1080,9 @@ if (!guildId) {
 
         if (!allowAllChannels) {
           // チェックボックスから選択されたチャンネル
-          const checkboxes = document.querySelectorAll('.channel-item input[type="checkbox"]:checked');
+          const checkboxes = document.querySelectorAll(
+            '.channel-item input[type="checkbox"]:checked',
+          );
           checkboxes.forEach((checkbox) => {
             whitelistedChannelIds.push(checkbox.value);
           });
@@ -1074,35 +1096,35 @@ if (!guildId) {
 
           // 上限チェック
           if (whitelistedChannelIds.length > 500) {
-            alert('ホワイトリストは最大 500 件までです。');
+            alert("ホワイトリストは最大 500 件までです。");
             return;
           }
         }
 
         // お知らせ配信先
         const announceTarget = getAnnounceTargetFromUI();
-        if (announceTarget && announceTarget.mode === 'channel' && !announceTarget.channelId) {
-          alert('お知らせの投稿先チャンネルを選んでください。');
+        if (announceTarget && announceTarget.mode === "channel" && !announceTarget.channelId) {
+          alert("お知らせの投稿先チャンネルを選んでください。");
           return;
         }
 
         // 保存ボタンを無効化
-        saveBtn.setAttribute('disabled', 'true');
-        saveBtn.textContent = '保存中...';
+        saveBtn.setAttribute("disabled", "true");
+        saveBtn.textContent = "保存中...";
 
         try {
           const response = await fetch(`/api/guilds/${guildId}/config`, {
-            method: 'PUT',
+            method: "PUT",
             headers: {
-              'Content-Type': 'application/json',
-              'If-Match': `"${currentConfig.version}"`,
+              "Content-Type": "application/json",
+              "If-Match": `"${currentConfig.version}"`,
             },
             body: JSON.stringify({
               allowAllChannels,
               whitelistedChannelIds,
               maxUrlsPerMessage: (() => {
-                const input = document.getElementById('max-urls-per-message');
-                if (!input || input.value === '') return null;
+                const input = document.getElementById("max-urls-per-message");
+                if (!input || input.value === "") return null;
                 const v = parseInt(input.value, 10);
                 return Number.isFinite(v) ? v : null;
               })(),
@@ -1112,27 +1134,31 @@ if (!guildId) {
 
           if (!response.ok) {
             const error = await response.json();
-            
+
             if (response.status === 429) {
-              const retryAfter = response.headers.get('Retry-After');
-              alert(`レート制限: ${error.error?.message || '更新が多すぎます'}${retryAfter ? `\n${retryAfter}秒後に再度お試しください。` : ''}`);
+              const retryAfter = response.headers.get("Retry-After");
+              alert(
+                `レート制限: ${error.error?.message || "更新が多すぎます"}${retryAfter ? `\n${retryAfter}秒後に再度お試しください。` : ""}`,
+              );
               return;
             }
 
             if (response.status === 409) {
-              alert('設定が他のユーザーによって更新されました。ページを再読み込みします。');
+              alert("設定が他のユーザーによって更新されました。ページを再読み込みします。");
               location.reload();
               return;
             }
 
             if (response.status === 503) {
-              alert(`設定は保存されましたが、即時反映できませんでした。\n最大5分後に反映されます。\n\n${error.error?.message || ''}`);
+              alert(
+                `設定は保存されましたが、即時反映できませんでした。\n最大5分後に反映されます。\n\n${error.error?.message || ""}`,
+              );
               // 設定を再読み込み
               await loadConfig();
               return;
             }
 
-            throw new Error(error.error?.message || error.message || 'Failed to save config');
+            throw new Error(error.error?.message || error.message || "Failed to save config");
           }
 
           const data = await response.json();
@@ -1141,7 +1167,7 @@ if (!guildId) {
           if (data.warning) {
             alert(`✅ ${data.warning}`);
           } else {
-            alert('✅ 設定を保存しました！');
+            alert("✅ 設定を保存しました！");
           }
 
           // currentConfig を更新
@@ -1151,14 +1177,13 @@ if (!guildId) {
 
           // 設定を再読み込み（最新の状態を取得）
           await loadConfig();
-          window.dispatchEvent(new CustomEvent('config-saved'));
-
+          window.dispatchEvent(new CustomEvent("config-saved"));
         } catch (err) {
           // Client-side error logging for browser debugging
-          console.error('Failed to save config:', err);
-          alert('設定の保存に失敗しました。もう一度お試しください。');
+          console.error("Failed to save config:", err);
+          alert("設定の保存に失敗しました。もう一度お試しください。");
         } finally {
-          saveBtn.textContent = '💾 設定を保存';
+          saveBtn.textContent = "💾 設定を保存";
           checkForChanges();
         }
       });
